@@ -206,7 +206,20 @@ public class WebsocketHandler {
 
             );
 
+            else if (chessGame.isInStalemate(nextTurn)){
+                connections.broadcast(
+                        game.gameID(),
+                        null,
+                        new NotificationMessage("the game is ending in stalemate.")
 
+                );
+        else if (chessGame.isInCheck(nextTurn)){
+                    connections.broadcast(
+                            game.gameID(),
+                            null,
+                            new NotificationMessage(whoseTurn + " is in check.")
+
+                    );
 
         }
 
