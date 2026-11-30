@@ -17,6 +17,9 @@ import websocket.messages.LoadGameMessage;
 import websocket.messages.NotificationMessage;
 import websocket.commands.MakeTheMoveCommand;
 
+import chess.ChessMove;
+import chess.ChessGame;
+
 import static javax.management.remote.JMXConnectorFactory.connect;
 
 public class WebsocketHandler {
@@ -121,12 +124,27 @@ public class WebsocketHandler {
     }
 
 
-    private void makeMove(
-            WsMessageContext context,
-            MakeTheMoveCommand command
-    ) throws Exception {
-        // next
-    }
+    private void makeMove(WsMessageContext context,MakeTheMoveCommand command) throws Exception{
+
+        // skip for now
+
+        AuthData auth = authDAO.getAuth((command.getAuthToken()));
+        GameData game = gameDAO.getGame((command.getGameID()));
+
+
+        if (auth == null) {
+            throw new IllegalArgumentException("Invalid auth token");
+
+        }
+
+        if (game == null) {
+            throw new IllegalArgumentException("Invalid game ID");
+        }
+
+        if (command.getMove == null) {
+            throw new IllegalArgumentException("Invalid move");
+
+        }    }
 
     public void onClose(WsCloseContext context) {
         connections.remove(context);
