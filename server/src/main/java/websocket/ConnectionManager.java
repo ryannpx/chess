@@ -35,15 +35,15 @@ public class ConnectionManager {
 
     public void broadcast(
             int gameID,
-            WsContext excludedContext,
+            String excludedUsername,
             ServerMessage message
     ) {String json = gson.toJson(message);
 
         for (WebsocketConnection connection : connections.values()){
             boolean sameGame = connection.gameID() == gameID;
-            boolean notExcludedContent = connection.context() != excludedContext;
+            boolean notExcludedContext = !connection.username().equals(excludedUsername);
 
-            if (sameGame && notExcludedContent) {
+            if (sameGame && notExcludedContext) {
                 connection.context().send(json);
             }
         }
