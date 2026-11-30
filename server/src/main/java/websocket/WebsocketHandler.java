@@ -53,8 +53,12 @@ public class WebsocketHandler {
                         gson.fromJson(context.message(), MakeTheMoveCommand.class);
 
                 makeMove(context, moveCommand);
+            }
+                else if (command.getCommandType() == UserGameCommand.CommandType.LEAVE) {
+                    leave(context, command);
+                }
 
-            } else {
+            else {
                 connections.send(
                         context,
                         new ErrorMessage("Error: This command isn't implemented yet")
@@ -224,6 +228,25 @@ public class WebsocketHandler {
         }
 
     }
+
+
+    private void leave(WsMessageContext context, UserGameCommand command) throws Exception {
+        AuthData auth = authDAO.getAuth(command.getAuthToken());
+
+        if (auth == null) {
+            throw new IllegalArgumentException("Invalid authentication token");
+        }
+
+        GameData game = gameDAO.getGame(command.getGameID());
+
+        if (game == null) {
+            throw new IllegalArgumentException("Invalid game ID");
+        }
+
+        String username = auth.username();
+
+    }
+
 
     public void onClose(WsCloseContext context) {
         connections.remove(context);
