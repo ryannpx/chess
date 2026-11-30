@@ -117,7 +117,7 @@ public class WebsocketHandler {
                 : username + " connected as " + role;
         connections.broadcast(
                 game.gameID(),
-                context,
+                username,
                 new NotificationMessage(notification)
         );
     }
@@ -184,7 +184,7 @@ public class WebsocketHandler {
 
         connections.broadcast(
                 game.gameID(),
-                context,
+                username,
                 new NotificationMessage( username + " moved to " + command.getMove())
         );
 
