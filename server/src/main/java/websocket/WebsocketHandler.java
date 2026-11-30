@@ -172,6 +172,23 @@ public class WebsocketHandler {
 
         chessGame.makeMove(command.getMove());
         gameDAO.updateGame(game);
+
+
+
+        //add boradcast connection
+        connections.broadcast(
+                game.gameID(),
+                null,
+                new LoadGameMessage(game)
+        );
+
+        connections.broadcast(
+                game.gameID(),
+                context,
+                new NotificationMessage( username + " moved to " + command.getMove())
+        );
+
+
     }
 
     public void onClose(WsCloseContext context) {
