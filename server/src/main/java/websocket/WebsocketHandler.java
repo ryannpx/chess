@@ -38,6 +38,11 @@ public class WebsocketHandler {
         try {
             UserGameCommand command = gson.fromJson(context.message(), UserGameCommand.class);
 
+            if (command == null || command.getCommandType() == null) {
+                throw new IllegalArgumentException("Invalid command");
+            }
+
+
             if (command.getCommandType() == UserGameCommand.CommandType.CONNECT) {
                 connect(context, command);
 
@@ -98,12 +103,7 @@ public class WebsocketHandler {
             role = "OBSERVER";
         }
 
-        private void makeMove(
-                WsMessageContext context,
-                MakeTheMoveCommand command
-        ) throws Exception {
-            // next
-        }
+
 
 
         connections.add(username, game.gameID(), context);
@@ -118,6 +118,14 @@ public class WebsocketHandler {
                 context,
                 new NotificationMessage(notification)
         );
+    }
+
+
+    private void makeMove(
+            WsMessageContext context,
+            MakeTheMoveCommand command
+    ) throws Exception {
+        // next
     }
 
     public void onClose(WsCloseContext context) {
