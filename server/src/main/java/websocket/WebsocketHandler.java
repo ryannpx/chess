@@ -189,20 +189,20 @@ public class WebsocketHandler {
         );
 
         ChessGame.TeamColor nextTurn = chessGame.getTeamTurn();
-        String whoseTurn;
+        String whoseTurnCurrent;
 
         if (nextTurn == ChessGame.TeamColor.WHITE) {
-            whoseTurn = game.whiteUsername();
+            whoseTurnCurrent = game.whiteUsername();
         }
 
         else{
-            whoseTurn = game.blackUsername();
+            whoseTurnCurrent = game.blackUsername();
         }
         if (chessGame.isInCheckmate(nextTurn)) {
             connections.broadcast(
                     game.gameID(),
                     null,
-                    new NotificationMessage(whoseTurn + " is in checkmate.")
+                    new NotificationMessage(whoseTurnCurrent + " is in checkmate.")
 
             );
         }
@@ -217,7 +217,7 @@ public class WebsocketHandler {
                     connections.broadcast(
                             game.gameID(),
                             null,
-                            new NotificationMessage(whoseTurn + " is in check.")
+                            new NotificationMessage(whoseTurnCurrent + " is in check.")
 
                     );
 
