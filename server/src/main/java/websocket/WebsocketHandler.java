@@ -17,7 +17,6 @@ import websocket.messages.LoadGameMessage;
 import websocket.messages.NotificationMessage;
 import websocket.commands.MakeTheMoveCommand;
 
-import chess.ChessMove;
 import chess.ChessGame;
 
 import static javax.management.remote.JMXConnectorFactory.connect;
@@ -156,14 +155,23 @@ public class WebsocketHandler {
         }
 
 
-        String whosTurn;
+        String whoseTurn;
 
         if (currentTurn == ChessGame.TeamColor.WHITE) {
-            whosTurn = game.whiteUsername();
+            whoseTurn = game.whiteUsername();
         }
         else {
-            whosTurn = game.blackUsername();
+            whoseTurn = game.blackUsername();
         }
+
+
+        if (!username.equals(whoseTurn)) {
+            throw new IllegalArgumentException("You can't move right now, it's not your turn");
+        }
+
+
+        chessGame.makeMove(command.getMove());
+        gameDAO.updateGame(game);
     }
 
     public void onClose(WsCloseContext context) {
