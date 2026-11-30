@@ -27,6 +27,13 @@ public class ConnectionManager {
         connections.remove(context);
     }
 
+    public void removeUsernameVer(String username, int gameID) {
+        connections.entrySet().removeIf(entry -> {WebsocketConnection connection = entry.getValue();
+            return connection.username().equals(username) && connection.gameID() == gameID;
+        });
+    }
+
+
     public void send(WsContext context, ServerMessage message) {
         context.send(gson.toJson(message));
 
