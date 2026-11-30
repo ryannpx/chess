@@ -188,6 +188,27 @@ public class WebsocketHandler {
                 new NotificationMessage( username + " moved to " + command.getMove())
         );
 
+        ChessGame.TeamColor nextTurn = chessGame.getTeamTurn();
+        String whoseTurn;
+
+        if (nextTurn == ChessGame.TeamColor.WHITE) {
+            whoseTurn = game.whiteUsername();
+        }
+
+        else{
+            whoseTurn = game.blackUsername();
+        }
+        if (chessGame.isInCheckmate(nextTurn)){
+            connections.broadcast(
+                    game.gameID(),
+                    null,
+                    new NotificationMessage(whoseTurn + " is in checkmate.")
+
+            );
+
+
+
+        }
 
     }
 
