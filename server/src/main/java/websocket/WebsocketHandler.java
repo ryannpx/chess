@@ -141,10 +141,30 @@ public class WebsocketHandler {
             throw new IllegalArgumentException("Invalid game ID");
         }
 
-        if (command.getMove == null) {
+        if (command.getMove() == null) {
             throw new IllegalArgumentException("Invalid move");
 
-        }    }
+        }
+
+
+        String username = auth.username();
+        ChessGame chessGame = game.game();
+        ChessGame.TeamColor currentTurn = chessGame.getTeamTurn();
+
+        if (chessGame.isInCheckmate(currentTurn) || chessGame.isInStalemate(currentTurn)) { //game over checkmate and no moves
+            throw new IllegalStateException("The game is over already");
+        }
+
+
+        String whosTurn;
+
+        if (currentTurn == ChessGame.TeamColor.WHITE) {
+            whosTurn = game.whiteUsername();
+        }
+        else {
+            whosTurn = game.blackUsername();
+        }
+    }
 
     public void onClose(WsCloseContext context) {
         connections.remove(context);
