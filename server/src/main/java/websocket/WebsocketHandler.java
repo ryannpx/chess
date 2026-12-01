@@ -53,12 +53,9 @@ public class WebsocketHandler {
                         gson.fromJson(context.message(), MakeTheMoveCommand.class);
 
                 makeMove(context, moveCommand);
-            }
-                else if (command.getCommandType() == UserGameCommand.CommandType.LEAVE) {
-                    leave(context, command);
-                }
-
-            else {
+            } else if (command.getCommandType() == UserGameCommand.CommandType.LEAVE) {
+                leave(context, command);
+            } else {
                 connections.send(
                         context,
                         new ErrorMessage("Error: This command isn't implemented yet")
@@ -80,11 +77,9 @@ public class WebsocketHandler {
     }
 
 
-
     private void connect(WsMessageContext context, UserGameCommand command) throws Exception {
         AuthData auth = authDAO.getAuth(command.getAuthToken());
         GameData game = gameDAO.getGame(command.getGameID());
-
 
 
         if (auth == null) {
@@ -101,15 +96,11 @@ public class WebsocketHandler {
 
         if (username.equals(game.whiteUsername())) {
             role = "WHITE";
-        }
-        else if (username.equals(game.blackUsername())) {
+        } else if (username.equals(game.blackUsername())) {
             role = "BLACK";
-        }
-        else {
+        } else {
             role = "OBSERVER";
         }
-
-
 
 
         connections.add(username, game.gameID(), context);
@@ -127,7 +118,7 @@ public class WebsocketHandler {
     }
 
 
-    private void makeMove(WsMessageContext context,MakeTheMoveCommand command) throws Exception{
+    private void makeMove(WsMessageContext context, MakeTheMoveCommand command) throws Exception {
 
         // skip for now
 
@@ -163,8 +154,7 @@ public class WebsocketHandler {
 
         if (currentTurn == ChessGame.TeamColor.WHITE) {
             whoseTurn = game.whiteUsername();
-        }
-        else {
+        } else {
             whoseTurn = game.blackUsername();
         }
 
@@ -178,7 +168,6 @@ public class WebsocketHandler {
         gameDAO.updateGame(game);
 
 
-
         //add boradcast connection
         connections.broadcast(
                 game.gameID(),
@@ -189,7 +178,7 @@ public class WebsocketHandler {
         connections.broadcast(
                 game.gameID(),
                 username,
-                new NotificationMessage( username + " moved to " + command.getMove())
+                new NotificationMessage(username + " moved to " + command.getMove())
         );
 
         ChessGame.TeamColor nextTurn = chessGame.getTeamTurn();
@@ -197,9 +186,7 @@ public class WebsocketHandler {
 
         if (nextTurn == ChessGame.TeamColor.WHITE) {
             whoseTurnCurrent = game.whiteUsername();
-        }
-
-        else{
+        } else {
             whoseTurnCurrent = game.blackUsername();
         }
         if (chessGame.isInCheckmate(nextTurn)) {
@@ -209,21 +196,20 @@ public class WebsocketHandler {
                     new NotificationMessage(whoseTurnCurrent + " is in checkmate.")
 
             );
-        }
-            else if (chessGame.isInStalemate(nextTurn)){
-                connections.broadcast(
-                        game.gameID(),
-                        null,
-                        new NotificationMessage("the game is ending in stalemate.")
+        } else if (chessGame.isInStalemate(nextTurn)) {
+            connections.broadcast(
+                    game.gameID(),
+                    null,
+                    new NotificationMessage("the game is ending in stalemate.")
 
-                );}
-        else if (chessGame.isInCheck(nextTurn)){
-                    connections.broadcast(
-                            game.gameID(),
-                            null,
-                            new NotificationMessage(whoseTurnCurrent + " is in check.")
+            );
+        } else if (chessGame.isInCheck(nextTurn)) {
+            connections.broadcast(
+                    game.gameID(),
+                    null,
+                    new NotificationMessage(whoseTurnCurrent + " is in check.")
 
-                    );
+            );
 
         }
 
@@ -246,20 +232,22 @@ public class WebsocketHandler {
         String username = auth.username();
 
 
-
         if (username.equals(game.whiteUsername())) {//logged in as white logged out pulls out the user white
-            game = new GameData(game.gameID(),null, game.blackUsername(),game.gameName(),game.game());
-        }
-
-        if (username.equals(game.blackUsername())){ //black leaves null
+            game = new GameData(game.gameID(), null, game.blackUsername(), game.gameName(), game.game());
+        } else if (username.equals(game.blackUsername())) { //black leaves null
             game = new GameData(game.gameID(), game.whiteUsername(), null, game.gameName(), game.game());
         }
 
-    }
+
+        gameDAO.updateGame(game);
 
 
-    public void onClose(WsCloseContext context) {
-        connections.remove(context);
+        connections.removeUsernameVer(username, game.gameID()); //remove before broadcast
+        connections.broadcast(game.gameID(), null, new NotificationMessage(username + " has left the game :("));
     }
-}
+
+        public void onClose (WsCloseContext context){
+            connections.remove(context);
+        }
+    }
 
