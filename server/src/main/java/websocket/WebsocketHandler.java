@@ -145,8 +145,8 @@ public class WebsocketHandler {
         ChessGame chessGame = game.game();
         ChessGame.TeamColor currentTurn = chessGame.getTeamTurn();
 
-        if (chessGame.isInCheckmate(currentTurn) || chessGame.isInStalemate(currentTurn)) { //game over checkmate and no moves
-            throw new IllegalStateException("The game is over already");
+        if (chessGame.isGameOver() || chessGame.isInStalemate(currentTurn) || chessGame.isInCheckmate(currentTurn)){ //game over checkmate and no moves
+            throw new IllegalStateException("Sorry, the game is already over.");
         }
 
 
