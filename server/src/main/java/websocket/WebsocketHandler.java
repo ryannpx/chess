@@ -247,8 +247,12 @@ public class WebsocketHandler {
 
 
 
-        if (username.equals(game.whiteUsername())) {//logged in as white pulls game data w args
-            game = new GameData(game.gameID(),game.whiteUsername(), game.blackUsername(),game.gameName(),game.game());
+        if (username.equals(game.whiteUsername())) {//logged in as white logged out pulls out the user white
+            game = new GameData(game.gameID(),null, game.blackUsername(),game.gameName(),game.game());
+        }
+
+        if (username.equals(game.blackUsername())){ //black leaves null
+            game = new GameData(game.gameID(), game.whiteUsername(), null, game.gameName(), game.game());
         }
 
     }
