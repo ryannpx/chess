@@ -245,6 +245,12 @@ public class WebsocketHandler {
 
         String username = auth.username();
 
+
+
+        if (username.equals(game.whiteUsername())) {//logged in as white pulls game data w args
+            game = new GameData(game.gameID(),game.whiteUsername(), game.blackUsername(),game.gameName(),game.game());
+        }
+
     }
 
 
