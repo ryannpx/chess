@@ -253,6 +253,17 @@ public class WebsocketHandler {
     }
 
         private void resign(WsMessageContext context, UserGameCommand command) throws Exception {
+            AuthData auth = authDAO.getAuth(command.getAuthToken());
+            if (auth == null) {
+                throw new IllegalArgumentException("Invalid auth token.");
+            }
+
+            GameData game = gameDAO.getGame(command.getGameID());
+            if (game == null) {
+                throw new IllegalArgumentException("Invalid game ID");
+            }
+
+
 
         }
 
