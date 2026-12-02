@@ -55,7 +55,11 @@ public class WebsocketHandler {
                 makeMove(context, moveCommand);
             } else if (command.getCommandType() == UserGameCommand.CommandType.LEAVE) {
                 leave(context, command);
-            } else {
+            }
+            else if (command.getCommandType() == UserGameCommand.CommandType.RESIGN) {
+                resign(context, command);
+            }
+            else {
                 connections.send(
                         context,
                         new ErrorMessage("Error: This command isn't implemented yet")
@@ -234,7 +238,9 @@ public class WebsocketHandler {
 
         if (username.equals(game.whiteUsername())) {//logged in as white logged out pulls out the user white
             game = new GameData(game.gameID(), null, game.blackUsername(), game.gameName(), game.game());
-        } else if (username.equals(game.blackUsername())) { //black leaves null
+        }
+
+        else if (username.equals(game.blackUsername())) { //black leaves null
             game = new GameData(game.gameID(), game.whiteUsername(), null, game.gameName(), game.game());
         }
 
@@ -245,6 +251,10 @@ public class WebsocketHandler {
         connections.removeUsernameVer(username, game.gameID()); //remove before broadcast
         connections.broadcast(game.gameID(), null, new NotificationMessage(username + " has left the game :("));
     }
+
+        private void resign(WsMessageContext context, UserGameCommand command) throws Exception {
+
+        }
 
         public void onClose (WsCloseContext context){
             connections.remove(context);
