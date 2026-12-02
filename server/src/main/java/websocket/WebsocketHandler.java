@@ -147,23 +147,23 @@ public class WebsocketHandler {
 
         String username = auth.username();
         ChessGame chessGame = game.game();
-        ChessGame.TeamColor currentTurn = chessGame.getTeamTurn();
+        ChessGame.TeamColor whoseTurn = chessGame.getTeamTurn();
 
-        if (chessGame.isGameOver() || chessGame.isInStalemate(currentTurn) || chessGame.isInCheckmate(currentTurn)){ //game over checkmate and no moves
+        if (chessGame.isGameOver() || chessGame.isInStalemate(whoseTurn) || chessGame.isInCheckmate(whoseTurn)){ //game over checkmate and no moves
             throw new IllegalStateException("Sorry, the game is already over.");
         }
 
 
-        String whoseTurn;
+        String whoseTurnNow;
 
-        if (currentTurn == ChessGame.TeamColor.WHITE) {
-            whoseTurn = game.whiteUsername();
+        if (whoseTurn == ChessGame.TeamColor.WHITE) {
+            whoseTurnNow = game.whiteUsername();
         } else {
-            whoseTurn = game.blackUsername();
+            whoseTurnNow = game.blackUsername();
         }
 
 
-        if (!username.equals(whoseTurn)) {
+        if (!username.equals(whoseTurnNow)) {
             throw new IllegalArgumentException("You can't move right now, it's not your turn");
         }
 
@@ -260,8 +260,20 @@ public class WebsocketHandler {
 
             GameData game = gameDAO.getGame(command.getGameID());
             if (game == null) {
-                throw new IllegalArgumentException("Invalid game ID");
+                throw new IllegalArgumentException("Invalid game ID.");
             }
+
+            String username = auth.username();
+
+            boolean isTheWhitePlayer = username.equals(game.whiteUsername());
+            boolean isTheBlackPlayer = username.equals(game.blackUsername());
+
+            if (!isTheBlackPlayer && !isTheWhitePlayer) { //observer
+                throw new IllegalArgumentException("Sorry, an observer can't resign.");
+            }
+
+            ChessGame chessGame = game.game();
+            ChessGame.TeamColor whoseTurn = chessGame.getTeamTurn();
 
 
 
