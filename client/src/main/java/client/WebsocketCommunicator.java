@@ -7,6 +7,9 @@ import jakarta.websocket.Session;
 import jakarta.websocket.WebSocketContainer;
 import websocket.messages.ServerMessage;
 
+import jakarta.websocket.EndpointConfig;
+
+
 import java.net.URI;
 
 public class WebsocketCommunicator extends Endpoint {
@@ -32,6 +35,15 @@ public class WebsocketCommunicator extends Endpoint {
             );
         }
 
+
+    }
+
+    @Override
+    public void onOpen(Session session, EndpointConfig endpointConfig) {
+        session.addMessageHandler(String.class, this::onMessage);
+    }
+
+    private void onMessage(String json) {
 
     }
 }
