@@ -1,8 +1,13 @@
 package client;
 
 import com.google.gson.Gson;
+import jakarta.websocket.ContainerProvider;
 import jakarta.websocket.Endpoint;
+import jakarta.websocket.Session;
+import jakarta.websocket.WebSocketContainer;
 import websocket.messages.ServerMessage;
+
+import java.net.URI;
 
 public class WebsocketCommunicator extends Endpoint {
     private final ServerMessageObserver observer;
@@ -13,6 +18,20 @@ public class WebsocketCommunicator extends Endpoint {
     public WebsocketCommunicator(int port, ServerMessageObserver observer) throws ResponseException {
         this.observer = observer;
         this.gson = new Gson();
+
+
+
+        try {
+            URI uri = URI.create("ws://localhost:" + port + "/ws");
+            WebSocketContainer container = ContainerProvider.getWebSocketContainer();
+            this.session = container.connectToServer(this, uri);
+        }
+
+        catch (Exception exception) {
+            throw new ResponseException( 500, "Error, unable to connect to the websocket server."
+            );
+        }
+
 
     }
 }
