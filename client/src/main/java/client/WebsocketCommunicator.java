@@ -12,6 +12,9 @@ import jakarta.websocket.EndpointConfig;
 
 import java.net.URI;
 
+
+import LoadGameMessage
+
 public class WebsocketCommunicator extends Endpoint {
     private final ServerMessageObserver observer;
     private final Gson gson;
@@ -44,6 +47,27 @@ public class WebsocketCommunicator extends Endpoint {
     }
 
     private void onMessage(String json) {
+
+        try {
+            ServerMessage basicMessage = gson.fromJson(json,ServerMessage.class);
+
+
+            if (basicMessage == null || basicMessage.getServerMessageType() == null) {
+                throw new IllegalArgumentException("Invalid server message.");
+
+            }
+        }
+
+        ServerMessage specificMessage =
+                switch (baseMessage.getServerMessageType()) {
+                    case LOAD_GAME ->
+                            gson.fromJson(json, LoadGameMessage.class);
+                    case ERROR ->
+                            gson.fromJson(json, ErrorMessage.class);
+                    case NOTIFICATION ->
+                            gson.fromJson(json, NotificationMessage.class);
+                };
+
 
     }
 }
