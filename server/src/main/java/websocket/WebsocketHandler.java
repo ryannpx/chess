@@ -281,7 +281,7 @@ public class WebsocketHandler {
             chessGame.setGameOver(true);
             gameDAO.updateGame(game);
 
-            connections.broadcast(game.gameID(), null, new NotificationMessage(username + "resigned the game :( (forfeited)"));
+            connections.broadcast(game.gameID(), null, new NotificationMessage(username + " resigned the game :( (forfeited)"));
 
 
         }
