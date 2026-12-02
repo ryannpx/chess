@@ -219,7 +219,7 @@ public class WebsocketHandler {
 
     }
 
-
+// leave they exit. color becomes available. game can contiue, websocket is removed
     private void leave(WsMessageContext context, UserGameCommand command) throws Exception {
         AuthData auth = authDAO.getAuth(command.getAuthToken());
 
@@ -251,7 +251,7 @@ public class WebsocketHandler {
         connections.removeUsernameVer(username, game.gameID()); //remove before broadcast
         connections.broadcast(game.gameID(), null, new NotificationMessage(username + " has left the game :("));
     }
-
+//forfeits and ends the game. player is still connected but you cant make moves
         private void resign(WsMessageContext context, UserGameCommand command) throws Exception {
             AuthData auth = authDAO.getAuth(command.getAuthToken());
             if (auth == null) {
@@ -274,7 +274,14 @@ public class WebsocketHandler {
 
             ChessGame chessGame = game.game();
             ChessGame.TeamColor whoseTurn = chessGame.getTeamTurn();
+            if (chessGame.isInCheckmate(whoseTurn) || chessGame.isInStalemate(whoseTurn) || chessGame.isGameOver()){
+                throw new IllegalArgumentException("The game is over already.");
+            }
 
+            chessGame.setGameOver(true);
+            gameDAO.updateGame(game);
+
+            connections.broadcast(game.gameID(), null, new NotificationMessage(username + "resigned the game :( (forfeited)"));
 
 
         }
