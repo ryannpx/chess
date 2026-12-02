@@ -5,6 +5,8 @@ import jakarta.websocket.ContainerProvider;
 import jakarta.websocket.Endpoint;
 import jakarta.websocket.Session;
 import jakarta.websocket.WebSocketContainer;
+import websocket.messages.ErrorMessage;
+import websocket.messages.NotificationMessage;
 import websocket.messages.ServerMessage;
 
 import jakarta.websocket.EndpointConfig;
@@ -13,7 +15,9 @@ import jakarta.websocket.EndpointConfig;
 import java.net.URI;
 
 
-import LoadGameMessage
+import websocket.messages.ErrorMessage;
+import websocket.messages.LoadGameMessage;
+import websocket.messages.NotificationMessage;
 
 public class WebsocketCommunicator extends Endpoint {
     private final ServerMessageObserver observer;
@@ -49,25 +53,28 @@ public class WebsocketCommunicator extends Endpoint {
     private void onMessage(String json) {
 
         try {
-            ServerMessage basicMessage = gson.fromJson(json,ServerMessage.class);
+            ServerMessage basicMessage = gson.fromJson(json, ServerMessage.class);
 
 
             if (basicMessage == null || basicMessage.getServerMessageType() == null) {
                 throw new IllegalArgumentException("Invalid server message.");
 
             }
+
+
+            ServerMessage specificMessage =
+                    switch (basicMessage.getServerMessageType()) {
+                        case LOAD_GAME -> gson.fromJson(json, LoadGameMessage.class);
+                        case ERROR -> gson.fromJson(json, ErrorMessage.class);
+                        case NOTIFICATION -> gson.fromJson(json, NotificationMessage.class);
+                    };
+            observer.notify(specificMessage);
         }
 
-        ServerMessage specificMessage =
-                switch (baseMessage.getServerMessageType()) {
-                    case LOAD_GAME ->
-                            gson.fromJson(json, LoadGameMessage.class);
-                    case ERROR ->
-                            gson.fromJson(json, ErrorMessage.class);
-                    case NOTIFICATION ->
-                            gson.fromJson(json, NotificationMessage.class);
-                };
-
+        catch (RuntimeException exception) {
+            observer.notify(new ErrorMessage("Error: invalid server message")
+            );
+        }
 
     }
 }
