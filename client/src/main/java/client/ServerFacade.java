@@ -17,8 +17,11 @@ public class ServerFacade {
     private final HttpClient client = HttpClient.newHttpClient();
     private final Gson gson = new Gson();
 
+    private final int port;
+    private WebsocketCommunicator websocket;
+
     public ServerFacade(int port) {
-        serverUrl = "http://localhost:" + port;
+        this.port = port; this.serverUrl = "http://localhost:" + port;
     }
 
     private <T> T makeRequest(String method, String path, Object body, String authToken, Class<T>
@@ -87,6 +90,14 @@ public class ServerFacade {
 
     public void joinGame(String authToken, String playerColor, int gameID) throws ResponseException {
         makeRequest("PUT", "/game", new JoinGameRequest(playerColor, gameID), authToken, null);
+    }
+
+
+
+    public void connectWebSocket(ServerMessageObserver observer) throws ResponseException {
+        if (websocket == null) {
+            websocket = new WebsocketCommunicator(port, observer);
+        }
     }
 
 }
