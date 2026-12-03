@@ -24,6 +24,7 @@ public class ServerFacade {
 
     private final int port;
     private WebsocketCommunicator websocket;
+    private ServerMessageObserver websocketObserver;
 
     public ServerFacade(int port) {
         this.port = port;
@@ -99,10 +100,15 @@ public class ServerFacade {
 
 
     public void connectWebSocket(ServerMessageObserver observer) throws ResponseException {
-        if (websocket == null) {
+        this.websocketObserver = observer;
+
+
+        if (websocket == null || !websocket.isOpen()) {
             websocket = new WebsocketCommunicator(port, observer);
         }
     }
+
+
 
     private void sendCommand(UserGameCommand command) throws ResponseException {
         if (websocket == null) {

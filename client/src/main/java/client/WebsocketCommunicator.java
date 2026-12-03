@@ -79,6 +79,10 @@ public class WebsocketCommunicator extends Endpoint {
 
     }
 
+    public boolean isOpen() {
+        return session != null && session.isOpen();
+    }
+
 
     public void send(UserGameCommand command) throws ResponseException {
         try {
