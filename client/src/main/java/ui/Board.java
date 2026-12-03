@@ -87,7 +87,7 @@ public class Board {
     }
 
     private static String header(int colStart, int colEnd, int colStep) {
-        var line = new StringBuilder("    ");
+        var line = new StringBuilder("   ");
         for (int col = colStart; colStep > 0 ? col <= colEnd : col >= colEnd; col += colStep) {
             line.append(" ").append((char) ('a' + col - 1)).append(" ");
         }

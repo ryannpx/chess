@@ -182,7 +182,7 @@ public class WebsocketHandler {
         connections.broadcast(
                 game.gameID(),
                 username,
-                new NotificationMessage(username + " moved to " + command.getMove())
+                new NotificationMessage(username + " moved " + command.getMove())
         );
 
         ChessGame.TeamColor nextTurn = chessGame.getTeamTurn();
