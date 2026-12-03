@@ -74,7 +74,7 @@ public class ChessClient implements ServerMessageObserver {
                 case GAMEPLAY -> switch(command){
                     case "help" -> gameplayHelp();
                     case "move" -> movePiece(params);
-                    case "hightlight moves" -> highlightPossibleMoves(params);
+                    case "highlight" -> highlightPossibleMoves(params);
                     case "redraw" -> redraw();
                     case "leave" -> leaveGameplay();
                     case "resign" -> resignGameplay(params);
@@ -312,8 +312,24 @@ public class ChessClient implements ServerMessageObserver {
         }
 
 
+         try {
+             ChessPosition selected = parsePosition(params[0]);
+             var validMoves = currentGame.game().validMoves(selected);
 
 
+             if (validMoves == null) {
+                 return "There is no piece at that position\n";
+             }
+
+             var legalPositions = validMoves.stream().map(ChessMove::getEndPosition).toList();
+
+
+             return Board.print(currentGame.game().getBoard(), perspective, selected, legalPositions);
+
+         }
+         catch (IllegalArgumentException exception) {
+             return "Expected: highlight <POSITION>\n";
+         }
 
 
      }
