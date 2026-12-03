@@ -52,7 +52,10 @@ public class ChessClient implements ServerMessageObserver {
                     case "login" -> login(params);
                     case "quit" -> "quit";
                     default -> help();
-                }; //create list play observe
+                };
+
+
+                //create list play observe
                 case SIGNEDIN -> switch (command) {
                     case "logout" -> logout();
                     case "create" -> createGame(params);
@@ -61,6 +64,11 @@ public class ChessClient implements ServerMessageObserver {
                     case "observe" -> observeGame(params);
                     case "quit" -> "quit";
                     default -> help();
+                };
+
+                case GAMEPLAY -> switch(command){
+                    case "help" -> gameplayHelp();
+                    default -> gameplayHelp();
                 };
             };
 
@@ -88,6 +96,17 @@ public class ChessClient implements ServerMessageObserver {
                     help - show this help
                     quit - exit
                     """;
+        }
+
+        private String gameplayHelp() {
+            return """
+                help - show the gameplay commands
+                redraw - show the chess board
+                move <START> <END> [PROMOTION] - move a piece
+                highlight <POSITION> - highlight the legal moves
+                leave - leave the game
+                resign - forfeit the game
+                """;
         }
 
 
