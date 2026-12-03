@@ -25,26 +25,26 @@ public class WebsocketCommunicator extends Endpoint {
     private final ServerMessageObserver observer;
     private final Gson gson;
     private Session session;
-    private WebsocketCommunicator container;
+    private WebsocketContainer container;
 
 
     public WebsocketCommunicator(int port, ServerMessageObserver observer) throws ResponseException {
         this.observer = observer;
         this.gson = new Gson();
-        this.container = ContainerProvider.getWebSocketContainer();
-        this.session = container.connectToServer(this, uri);
+
 
 
         try {
             URI uri = URI.create("ws://localhost:" + port + "/ws");
-            WebSocketContainer container = ContainerProvider.getWebSocketContainer();
+
+            this.container =ContainerProvider.getWebSocketContainer();
             this.session = container.connectToServer(this, uri);
-        } catch (Exception exception) {
-            throw new ResponseException(500, "Error, unable to connect to the websocket server."
-            );
+
         }
 
-
+        catch (Exception exception) {
+            throw new ResponseException(500, "Error: unable to connect to the WebSocket server.");
+        }
     }
 
     @Override
