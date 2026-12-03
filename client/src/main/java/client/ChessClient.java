@@ -8,7 +8,14 @@ import ui.Board;
 
 import java.util.Arrays;
 
-public class ChessClient {
+
+import websocket.messages.ErrorMessage;
+import websocket.messages.LoadGameMessage;
+import websocket.messages.NotificationMessage;
+import websocket.messages.ServerMessage;
+
+
+public class ChessClient implements ServerMessageObserver {
     private final ServerFacade facade;
     private State state = State.SIGNEDOUT;
     private String authToken = null;
