@@ -304,7 +304,7 @@ public class ChessClient implements ServerMessageObserver {
 
      private String highlightPossibleMoves(String[] params){
         if (params.length !=1) {
-            return "Expected: highlight moves <POSITION>\n";
+            return "Expected: highlight <POSITION>\n";
         }
 
         if (currentGame == null) {
