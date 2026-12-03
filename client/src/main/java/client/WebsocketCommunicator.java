@@ -25,7 +25,7 @@ public class WebsocketCommunicator extends Endpoint {
     private final ServerMessageObserver observer;
     private final Gson gson;
     private Session session;
-    private WebsocketContainer container;
+    private WebSocketContainer container;
 
 
     public WebsocketCommunicator(int port, ServerMessageObserver observer) throws ResponseException {
