@@ -74,7 +74,7 @@ public class ChessClient implements ServerMessageObserver {
                 case GAMEPLAY -> switch(command){
                     case "help" -> gameplayHelp();
                     case "move" -> movePiece(params);
-                    case "hightlight" -> highlightPossibleMoves(params);
+                    case "hightlight moves" -> highlightPossibleMoves(params);
                     case "redraw" -> redraw();
                     case "leave" -> leaveGameplay();
                     case "resign" -> resignGameplay(params);
@@ -303,6 +303,14 @@ public class ChessClient implements ServerMessageObserver {
 
 
      private String highlightPossibleMoves(String[] params){
+        if (params.length !=1) {
+            return "Expected: highlight moves <POSITION>\n";
+        }
+
+        if (currentGame == null) {
+            return "The board hasn't been loaded yet.";
+        }
+
 
 
 
