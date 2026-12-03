@@ -25,22 +25,22 @@ public class WebsocketCommunicator extends Endpoint {
     private final ServerMessageObserver observer;
     private final Gson gson;
     private Session session;
+    private WebsocketCommunicator container;
 
 
     public WebsocketCommunicator(int port, ServerMessageObserver observer) throws ResponseException {
         this.observer = observer;
         this.gson = new Gson();
-
+        this.container = ContainerProvider.getWebSocketContainer();
+        this.session = container.connectToServer(this, uri);
 
 
         try {
             URI uri = URI.create("ws://localhost:" + port + "/ws");
             WebSocketContainer container = ContainerProvider.getWebSocketContainer();
             this.session = container.connectToServer(this, uri);
-        }
-
-        catch (Exception exception) {
-            throw new ResponseException( 500, "Error, unable to connect to the websocket server."
+        } catch (Exception exception) {
+            throw new ResponseException(500, "Error, unable to connect to the websocket server."
             );
         }
 
@@ -49,6 +49,7 @@ public class WebsocketCommunicator extends Endpoint {
 
     @Override
     public void onOpen(Session session, EndpointConfig endpointConfig) {
+        this.session = session;
         session.addMessageHandler(String.class, this::onMessage);
     }
 
@@ -71,9 +72,7 @@ public class WebsocketCommunicator extends Endpoint {
                         case NOTIFICATION -> gson.fromJson(json, NotificationMessage.class);
                     };
             observer.notify(specificMessage);
-        }
-
-        catch (RuntimeException exception) {
+        } catch (RuntimeException exception) {
             observer.notify(new ErrorMessage("Error: invalid server message")
             );
         }
@@ -86,11 +85,10 @@ public class WebsocketCommunicator extends Endpoint {
             String json = gson.toJson(command);
             session.getBasicRemote().sendText(json);
 
+        } catch (IOException | IllegalStateException exception) {
+            throw new ResponseException(500, "Error: unable to send WebSocket command");
         }
-        catch (IOException exception){
-            throw new ResponseException(500, "Error,unable to send websocket command.");
-        }
+
+
     }
-
-
 }
