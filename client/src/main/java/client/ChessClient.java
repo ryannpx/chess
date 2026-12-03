@@ -70,7 +70,7 @@ public class ChessClient implements ServerMessageObserver {
                     case "help" -> gameplayHelp();
                     case "redraw" -> redraw();
                     case "leave" -> leaveGameplay();
-                    case "resign" -> resignGameplay();
+                    case "resign" -> resignGameplay(params);
                     default -> gameplayHelp();
                 };
             };
@@ -258,6 +258,15 @@ public class ChessClient implements ServerMessageObserver {
         currentGameID = 0;
 
         return "Left the game\n";
+    }
+
+    private String resignGameplay(String[] params) throws ResponseException {
+        if (params.length !=1 || !params[0].equalsIgnoreCase("yes")){
+            return "Type 'resign yes' to confirm you want to resign.\n";
+        }
+
+        facade.resignTheGame(authToken,currentGameID);
+        return "Resignation sent\n";
     }
 
 
