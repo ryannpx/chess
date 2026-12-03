@@ -258,11 +258,15 @@ public class ChessClient implements ServerMessageObserver {
         }
 
 
-        var board = new ChessGame().getBoard();
+        currentGameID = gameIDs.get(listNum - 1);
+        this.perspective = ChessGame.TeamColor.WHITE;
 
+        facade.connectWebSocket(this);
+        facade.connectToGame(authToken, currentGameID);
 
-        return "Observing game " + listNum + "\n"
-                + Board.print(board, ChessGame.TeamColor.WHITE);
+        state = State.GAMEPLAY;
+
+        return "Observing game " + listNum + "\n";
     }
 
 
