@@ -7,6 +7,7 @@ import model.GameData;
 import ui.Board;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 
 import websocket.messages.ErrorMessage;
@@ -245,15 +246,27 @@ public class ChessClient implements ServerMessageObserver {
 
 
     }
-
+//parse thru
     private String movePiece(String[] params) throws ResponseException{
         if (params.lenth < 2 || params.length > 3) {
             return moveFormatInstructions();
         }
 
         try {
+            ChessPosition start = parsePosition(params[0]);
+            ChessPosition end = parsePosition(params[1]);
 
-        }
+            ChessPiece.PieceType promotion = null;
+
+            if (params.length == 3) {
+                promotion = ChessPiece.PieceType.valueOf(params[2].toUpperCase());
+                if (promotion == ChessPiece.PieceType.KING || ChessPiece.PieceType.PAWN) {
+                    return moveFormatInstructions();
+                }
+            }
+
+        ChessMove move = new ChessMove(start, end, promotion);
+
 
         catch {
 
