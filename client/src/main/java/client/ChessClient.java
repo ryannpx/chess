@@ -98,11 +98,11 @@ public class ChessClient implements ServerMessageObserver {
                     """;
         }
 
-        private String gameplayHelp() {
+        private String gameplayHelp() {//promotion is optional only when u get to the end, and promotion pieces are queen rook bishop or knigh
             return """
                 help - show the gameplay commands
                 redraw - show the chess board
-                move <START> <END> [PROMOTION] - move a piece
+                move <START> <END> [PROMOTION] - move a piece 
                 highlight <POSITION> - highlight the legal moves
                 leave - leave the game
                 resign - forfeit the game
@@ -217,15 +217,23 @@ public class ChessClient implements ServerMessageObserver {
         }
 
         String color = params[1].toUpperCase();
+
+        if (!color.equals("WHITE") && !color.equals("BLACK")){
+            return "Color has to be WHITE or BLACK\n";
+        }
+
         int gameID = gameIDs.get(listNum-1);
         facade.joinGame(authToken,color,gameID);
 
-        var board = new ChessGame().getBoard();
-        var perspective = color.equals("WHITE")
+        this.perspective = color.equals("WHITE")
                 ? ChessGame.TeamColor.WHITE
                 : ChessGame.TeamColor.BLACK;
 
-        return "Joined game  " + listNum + " as " + color + "\n" + Board.print(board,perspective);
+        facade.connectWebSocket(this);
+        facade.connectToGame(authToken, currentGameID);
+        state = State.GAMEPLAY;
+
+        return "Joined game #" + listNum + " as " + color + "\n";
 
 
     }
