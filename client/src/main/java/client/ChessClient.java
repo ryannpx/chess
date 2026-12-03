@@ -250,6 +250,16 @@ public class ChessClient implements ServerMessageObserver {
 
     }
 
+    private String leaveGameplay()throws ResponseException{
+        facade.leaveTheGame(authToken, currentGameID);
+
+        state = State.SIGNEDIN;
+        currentGame = null;
+        currentGameID = 0;
+
+        return "Left the game\n";
+    }
+
 
 
     private String observeGame(String[] params) throws ResponseException { //observers dont use http endpoint
