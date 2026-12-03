@@ -20,13 +20,10 @@ public class Board {
         );
     }
 
-    public static String print(
-            ChessBoard board,
-            ChessGame.TeamColor perspective,
-            ChessPosition selectedPosition,
-            Collection<ChessPosition> legalPositions
-    ) {
+    public static String print(ChessBoard board, ChessGame.TeamColor perspective, ChessPosition selectedPosition, Collection<ChessPosition> legalPositions) {
         var output = new StringBuilder();
+
+
 
         boolean whiteView =
                 perspective == ChessGame.TeamColor.WHITE;
@@ -38,23 +35,23 @@ public class Board {
         int colEnd = whiteView ? 8 : 1;
         int colStep = whiteView ? 1 : -1;
 
+
+
         output.append(header(colStart, colEnd, colStep));
 
-        for (int row = rowStart;
-             whiteView ? row >= rowEnd : row <= rowEnd;
-             row += rowStep) {
-
+        for (int row = rowStart; whiteView ? row >= rowEnd : row <= rowEnd; row += rowStep) {
             output.append(" ").append(row).append(" ");
 
-            for (int col = colStart;
-                 whiteView ? col <= colEnd : col >= colEnd;
-                 col += colStep) {
+
+            for (int col = colStart; whiteView ? col <= colEnd : col >= colEnd; col += colStep) {
 
                 ChessPosition position =
                         new ChessPosition(row, col);
 
+
                 boolean lighterColor = (row + col) % 2 != 0;
                 String background;
+
 
                 if (position.equals(selectedPosition)) {
                     background = SET_BG_COLOR_MAGENTA;
@@ -65,6 +62,7 @@ public class Board {
                 } else {
                     background = lighterColor
                             ? SET_BG_COLOR_LIGHT_BROWN
+
                             : SET_BG_COLOR_DARK_BROWN;
                 }
 
@@ -77,6 +75,7 @@ public class Board {
 
             output.append(" ").append(row).append("\n");
         }
+
 
         output.append(header(colStart, colEnd, colStep));
         output.append(RESET_TEXT_COLOR);
