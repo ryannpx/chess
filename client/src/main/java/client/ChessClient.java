@@ -270,7 +270,7 @@ public class ChessClient implements ServerMessageObserver {
             ChessMove move = new ChessMove(start, end, promotion);
 
             facade.makeMove(authToken, currentGameID, move);
-            return "Move sent\n";
+            return "Move requested\n"; //requested because it will send it even if observer
         }
 
         catch(IllegalArgumentException exception){

@@ -146,6 +146,14 @@ public class WebsocketHandler {
 
 
         String username = auth.username();
+
+        boolean isPlayer = username.equals(game.whiteUsername()) || username.equals(game.blackUsername());
+        if (!isPlayer) {
+            throw new IllegalArgumentException("Observers cannot make moves");
+        }
+
+
+
         ChessGame chessGame = game.game();
         ChessGame.TeamColor whoseTurn = chessGame.getTeamTurn();
 
