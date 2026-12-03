@@ -5,6 +5,9 @@ import chess.ChessGame;
 import chess.ChessPiece;
 import chess.ChessPosition;
 
+import java.util.Collection;
+import java.util.List;
+
 import static ui.EscapeSequences.*;
 
 public class Board {
@@ -100,7 +103,7 @@ public class Board {
 
         boolean white = piece.getTeamColor() == ChessGame.TeamColor.WHITE;
         // Force colors so dark terminals don't make white/black unicode look swapped
-        String color = white ? SET_TEXT_COLOR_RED : SET_TEXT_COLOR_BLUE;
+        String color = white ? SET_TEXT_COLOR_LIGHT_GREY : SET_TEXT_COLOR_DARK_GREY;
         String symbol = switch (piece.getPieceType()) {
             case KING -> white ? WHITE_KING : BLACK_KING;
             case QUEEN -> white ? WHITE_QUEEN : BLACK_QUEEN;
