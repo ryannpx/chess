@@ -8,38 +8,19 @@ import chess.ChessPosition;
 import static ui.EscapeSequences.*;
 
 public class Board {
-    public static String print(ChessBoard board, ChessGame.TeamColor perspective) {
-        var output = new StringBuilder();
-
-        boolean whiteView = perspective == ChessGame.TeamColor.WHITE;
-
-        int rowStart = whiteView ? 8 : 1;
-        int rowEnd = whiteView ? 1 : 8;
-        int rowStep = whiteView ? -1 : 1;
-        int colStart = whiteView ? 1 : 8;
-        int colEnd = whiteView ? 8 : 1;
-        int colStep = whiteView ? 1 : -1;
-
-
-        output.append(header(colStart, colEnd, colStep));
-
-        for (int row = rowStart; whiteView ? row >= rowEnd : row <= rowEnd; row += rowStep) {
-            output.append(" ").append(row).append(" ");
-
-            for (int col = colStart; whiteView ? col <= colEnd : col >= colEnd; col += colStep) {
-                boolean lighterColor = (row + col) % 2 != 0;
-                String background = lighterColor ? SET_BG_COLOR_LIGHT_BROWN : SET_BG_COLOR_DARK_BROWN;
-                ChessPiece piece = board.getPiece(new ChessPosition(row, col));
-                output.append(background).append(pieceString(piece)).append(RESET_BG_COLOR);
-            }
-            output.append(" ").append(row).append("\n");
-        }
-        output.append(header(colStart, colEnd, colStep));
-        output.append(RESET_TEXT_COLOR);
-        return output.toString();
-
-
+    public static String print(
+            ChessBoard board,
+            ChessGame.TeamColor perspective
+    ) {
+        return print(
+                board,
+                perspective,
+                null,
+                List.of()
+        );
     }
+
+
 
     private static String header(int colStart, int colEnd, int colStep) {
         var line = new StringBuilder("    ");
