@@ -68,6 +68,9 @@ public class ChessClient implements ServerMessageObserver {
 
                 case GAMEPLAY -> switch(command){
                     case "help" -> gameplayHelp();
+                    case "redraw" -> redraw();
+                    case "leave" -> leaveGameplay();
+                    case "resign" -> resignGameplay();
                     default -> gameplayHelp();
                 };
             };
@@ -222,8 +225,8 @@ public class ChessClient implements ServerMessageObserver {
             return "Color has to be WHITE or BLACK\n";
         }
 
-        int gameID = gameIDs.get(listNum-1);
-        facade.joinGame(authToken,color,gameID);
+        currentGameID = gameIDs.get(listNum - 1);
+        facade.joinGame(authToken, color, currentGameID);
 
         this.perspective = color.equals("WHITE")
                 ? ChessGame.TeamColor.WHITE
@@ -238,7 +241,18 @@ public class ChessClient implements ServerMessageObserver {
 
     }
 
-    private String observeGame(String[] params) throws ResponseException {
+    private String redraw() {
+        if (currentGame == null) {
+            return "The board hasn't been loaded in yet.\n";
+        }
+
+        return Board.print(currentGame.game().getBoard(),perspective);
+
+    }
+
+
+
+    private String observeGame(String[] params) throws ResponseException { //observers dont use http endpoint
         if (params.length != 1) {
             return "Expected: observe <#>\n";
         }
