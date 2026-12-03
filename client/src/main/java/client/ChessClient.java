@@ -269,7 +269,7 @@ public class ChessClient implements ServerMessageObserver {
 
             facade.makeMove(authToken, currentGameID, move);
             return "Move sent\n";
-
+        }
 
         catch(IllegalArgumentException exception){
                 return moveFormatInstructions();
@@ -298,6 +298,14 @@ public class ChessClient implements ServerMessageObserver {
 
             return new ChessPosition(row, column);
         }
+
+    private String moveFormatInstructions() {
+        return """
+            Expected: move <START> <END> [PROMOTION]
+            Example: move e2 e4
+            Promotion options: QUEEN, ROOK, BISHOP, or KNIGHT
+            """;
+    }
 
 
 
