@@ -74,9 +74,11 @@ public class ChessClient implements ServerMessageObserver {
                 case GAMEPLAY -> switch(command){
                     case "help" -> gameplayHelp();
                     case "move" -> movePiece(params);
+                    case "hightlight" -> highlightPossibleMoves(params);
                     case "redraw" -> redraw();
                     case "leave" -> leaveGameplay();
                     case "resign" -> resignGameplay(params);
+
                     default -> gameplayHelp();
                 };
             };
@@ -298,6 +300,15 @@ public class ChessClient implements ServerMessageObserver {
 
             return new ChessPosition(row, column);
         }
+
+
+     private String highlightPossibleMoves(String[] params){
+
+
+
+
+
+     }
 
     private String moveFormatInstructions() {
         return """
