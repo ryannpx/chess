@@ -248,7 +248,7 @@ public class ChessClient implements ServerMessageObserver {
     }
 //parse thru
     private String movePiece(String[] params) throws ResponseException {
-        if (params.lenth < 2 || params.length > 3) {
+        if (params.length < 2 || params.length > 3) {
             return moveFormatInstructions();
         }
 
@@ -277,7 +277,7 @@ public class ChessClient implements ServerMessageObserver {
 
         }
 
-    }
+
         private ChessPosition parsePosition(String text) {
 
             if (text.length() != 2) {
