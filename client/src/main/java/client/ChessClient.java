@@ -3,6 +3,7 @@ package client;
 //import;
 
 import chess.ChessGame;
+import model.GameData;
 import ui.Board;
 
 import java.util.Arrays;
@@ -12,6 +13,10 @@ public class ChessClient {
     private State state = State.SIGNEDOUT;
     private String authToken = null;
     private String username = null;
+
+    private GameData currentGame;
+    private int currentGameID;
+    private ChessGame.TeamColor perspective = ChessGame.TeamColor.WHITE;
 
     private final java.util.ArrayList<Integer> gameIDs = new java.util.ArrayList<>();
 
@@ -229,7 +234,36 @@ public class ChessClient {
 
 
 // run server first, then client
-
+@Override
+public void notify(ServerMessage message) {
+    switch (message.getServerMessageType()) {
+        case LOAD_GAME -> {
+            LoadGameMessage loadMessage =
+                    (LoadGameMessage) message;
+            currentGame = loadMessage.getGame();
+            System.out.print(
+                    "\n" + Board.print(
+                            currentGame.game().getBoard(),
+                            perspective
+                    )
+            );
+        }
+        case ERROR -> {
+            ErrorMessage errorMessage =
+                    (ErrorMessage) message;
+            System.out.println(
+                    "\n" + errorMessage.getErrorMessage()
+            );
+        }
+        case NOTIFICATION -> {
+            NotificationMessage notificationMessage =
+                    (NotificationMessage) message;
+            System.out.println(
+                    "\n" + notificationMessage.getMessage()
+            );
+        }
+    }
+}
 
 
 }
