@@ -12,6 +12,11 @@ import model.*;
 import model.CreateGameResult;
 import model.ListGamesResult;
 
+
+import chess.ChessMove;
+import websocket.commands.UserGameCommand;
+import websocket.commands.MakeTheMoveCommand;
+
 public class ServerFacade {
     private final String serverUrl;
     private final HttpClient client = HttpClient.newHttpClient();
@@ -99,5 +104,13 @@ public class ServerFacade {
             websocket = new WebsocketCommunicator(port, observer);
         }
     }
+
+    private void sendCommand(UserGameCommand command) throws ResponseException {
+        if (websocket == null) {
+            throw new ResponseException(500, "Error, the websocket is not connected.");
+        }
+    }
+
+
 
 }
