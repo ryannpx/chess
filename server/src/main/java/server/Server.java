@@ -53,9 +53,10 @@ public class Server {
         javalin.put("/game", gameHandler::joinGame);
 
         javalin.ws("/ws", ws -> {
+            ws.onConnect(context -> context.enableAutomaticPings());
             ws.onMessage(websocketHandler::onMessage);
             ws.onClose(websocketHandler::onClose);
-        }); //sends the events
+        });//sends the events
 
         javalin.exception(BadRequestException.class, (e, ctx) -> sendError(ctx, 400, e.getMessage()));
         javalin.exception(UnauthorizedException.class, (e, ctx) -> sendError(ctx, 401, e.getMessage()));
