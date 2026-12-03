@@ -5,6 +5,7 @@ import jakarta.websocket.ContainerProvider;
 import jakarta.websocket.Endpoint;
 import jakarta.websocket.Session;
 import jakarta.websocket.WebSocketContainer;
+import websocket.commands.UserGameCommand;
 import websocket.messages.ErrorMessage;
 import websocket.messages.NotificationMessage;
 import websocket.messages.ServerMessage;
@@ -12,6 +13,7 @@ import websocket.messages.ServerMessage;
 import jakarta.websocket.EndpointConfig;
 
 
+import java.io.IOException;
 import java.net.URI;
 
 
@@ -77,4 +79,18 @@ public class WebsocketCommunicator extends Endpoint {
         }
 
     }
+
+
+    public void send(UserGameCommand command) throws ResponseException {
+        try {
+            String json = gson.toJson(command);
+            session.getBasicRemote().sendText(json);
+
+        }
+        catch (IOException exception){
+            throw new ResponseException(500, "Error,unable to send websocket command.");
+        }
+    }
+
+
 }
