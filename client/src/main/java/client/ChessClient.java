@@ -247,7 +247,7 @@ public class ChessClient implements ServerMessageObserver {
 
     }
 //parse thru
-    private String movePiece(String[] params) throws ResponseException{
+    private String movePiece(String[] params) throws ResponseException {
         if (params.lenth < 2 || params.length > 3) {
             return moveFormatInstructions();
         }
@@ -260,7 +260,7 @@ public class ChessClient implements ServerMessageObserver {
 
             if (params.length == 3) {
                 promotion = ChessPiece.PieceType.valueOf(params[2].toUpperCase());
-                if (promotion == ChessPiece.PieceType.KING || ChessPiece.PieceType.PAWN) {
+                if (promotion == ChessPiece.PieceType.KING || promotion == ChessPiece.PieceType.PAWN) {
                     return moveFormatInstructions();
                 }
             }
@@ -275,7 +275,29 @@ public class ChessClient implements ServerMessageObserver {
                 return moveFormatInstructions();
             }
 
+        }
+
     }
+        private ChessPosition parsePosition(String text) {
+
+            if (text.length() != 2) {
+                throw new IllegalArgumentException();
+            }
+
+            char columnCharacter = Character.toLowerCase(text.charAt(0));
+            char rowCharacter = text.charAt(1);
+
+
+
+            if (columnCharacter < 'a' || columnCharacter > 'h' || rowCharacter < '1' || rowCharacter > '8') {
+                throw new IllegalArgumentException();
+            }
+
+            int column = columnCharacter - 'a' + 1;
+            int row = rowCharacter - '0';
+
+            return new ChessPosition(row, column);
+        }
 
 
 
