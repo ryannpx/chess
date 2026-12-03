@@ -111,12 +111,21 @@ public class ServerFacade {
 
 
     private void sendCommand(UserGameCommand command) throws ResponseException {
-        if (websocket == null) {
-            throw new ResponseException(500, "Error, the websocket is not connected.");
+
+
+        if (websocketObserver == null) {
+            throw new ResponseException(500, "Error: WebSocket observer is not configured");
         }
 
-    websocket.send(command);
+        if (websocket == null || !websocket.isOpen()) {
+            websocket = new WebsocketCommunicator(port, websocketObserver);
 
+            if (command.getCommandType() != UserGameCommand.CommandType.CONNECT) {
+                websocket.send(new UserGameCommand(UserGameCommand.CommandType.CONNECT, command.getAuthToken(), command.getGameID()));
+            }
+        }
+
+        websocket.send(command);
     }
 
     public void connectToGame(String authToken, int gameID) throws ResponseException{
