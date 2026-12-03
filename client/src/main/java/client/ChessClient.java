@@ -265,12 +265,16 @@ public class ChessClient implements ServerMessageObserver {
                 }
             }
 
-        ChessMove move = new ChessMove(start, end, promotion);
+            ChessMove move = new ChessMove(start, end, promotion);
+
+            facade.makeMove(authToken, currentGameID, move);
+            return "Move sent\n";
 
 
-        catch {
+        catch(IllegalArgumentException exception){
+                return moveFormatInstructions();
+            }
 
-        }
     }
 
 
