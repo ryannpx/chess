@@ -14,6 +14,10 @@ import websocket.messages.LoadGameMessage;
 import websocket.messages.NotificationMessage;
 import websocket.messages.ServerMessage;
 
+import chess.ChessMove;
+import chess.ChessPiece;
+import chess.ChessPosition;
+
 
 public class ChessClient implements ServerMessageObserver {
     private final ServerFacade facade;
@@ -68,6 +72,7 @@ public class ChessClient implements ServerMessageObserver {
 
                 case GAMEPLAY -> switch(command){
                     case "help" -> gameplayHelp();
+                    case "move" -> movePiece(params);
                     case "redraw" -> redraw();
                     case "leave" -> leaveGameplay();
                     case "resign" -> resignGameplay(params);
@@ -241,6 +246,25 @@ public class ChessClient implements ServerMessageObserver {
 
     }
 
+    private String movePiece(String[] params) throws ResponseException{
+        if (params.lenth < 2 || params.length > 3) {
+            return moveFormatInstructions();
+        }
+
+        try {
+
+        }
+
+        catch {
+
+        }
+    }
+
+
+
+
+
+
     private String redraw() {
         if (currentGame == null) {
             return "The board hasn't been loaded in yet.\n";
@@ -268,6 +292,8 @@ public class ChessClient implements ServerMessageObserver {
         facade.resignTheGame(authToken,currentGameID);
         return "Resignation sent\n";
     }
+
+
 
 
 
