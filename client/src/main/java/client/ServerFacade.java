@@ -26,7 +26,8 @@ public class ServerFacade {
     private WebsocketCommunicator websocket;
 
     public ServerFacade(int port) {
-        this.port = port; this.serverUrl = "http://localhost:" + port;
+        this.port = port;
+        this.serverUrl = "http://localhost:" + port;
     }
 
     private <T> T makeRequest(String method, String path, Object body, String authToken, Class<T>
@@ -72,7 +73,7 @@ public class ServerFacade {
         makeRequest("DELETE", "/db", null, null, null);
     }
 
-    public LoginResult login(String username, String password) throws ResponseException{
+    public LoginResult login(String username, String password) throws ResponseException {
         return makeRequest("POST", "/session", new LoginRequest(username, password), null, LoginResult.class);
 
     }
@@ -83,10 +84,9 @@ public class ServerFacade {
 
 //create list join
 
-    public CreateGameResult createGame(String authToken, String gameName) throws ResponseException{
+    public CreateGameResult createGame(String authToken, String gameName) throws ResponseException {
         return makeRequest("POST", "/game", new CreateGameRequest(gameName), authToken, CreateGameResult.class);
     }
-
 
 
     public ListGamesResult listGames(String authToken) throws ResponseException {
@@ -96,7 +96,6 @@ public class ServerFacade {
     public void joinGame(String authToken, String playerColor, int gameID) throws ResponseException {
         makeRequest("PUT", "/game", new JoinGameRequest(playerColor, gameID), authToken, null);
     }
-
 
 
     public void connectWebSocket(ServerMessageObserver observer) throws ResponseException {
@@ -109,8 +108,21 @@ public class ServerFacade {
         if (websocket == null) {
             throw new ResponseException(500, "Error, the websocket is not connected.");
         }
+
+    websocket.send(command);
+
+    }
+
+    public void connectToGame(String authToken, int gameID) throws ResponseException{
+        sendCommand(new UserGameCommand(UserGameCommand.CommandType.CONNECT, authToken, gameID));
     }
 
 
+    public void makeMove(String authToken, int gameID, ChessMove move) throws ResponseException{
+        sendCommand(new MakeTheMoveCommand( authToken, gameID,move ));
+    }
 
+    public void leaveTheGame(String authToken, int gameID) throws ResponseException{
+        sendCommand(new UserGameCommand(UserGameCommand.CommandType.LEAVE, authToken, gameID));
+    }
 }
