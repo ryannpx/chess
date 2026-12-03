@@ -442,6 +442,7 @@ public void notify(ServerMessage message) {
             );
         }
     }
+    System.out.print("\n[" + state + "] >>> ");
 }
 
 
