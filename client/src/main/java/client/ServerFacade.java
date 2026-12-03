@@ -125,4 +125,8 @@ public class ServerFacade {
     public void leaveTheGame(String authToken, int gameID) throws ResponseException{
         sendCommand(new UserGameCommand(UserGameCommand.CommandType.LEAVE, authToken, gameID));
     }
+
+    public void resignTheGame(String authToken, int gameID) throws ResponseException{
+        sendCommand(new UserGameCommand(UserGameCommand.CommandType.RESIGN, authToken, gameID));
+    }
 }
