@@ -122,7 +122,8 @@ public class WebsocketHandler {
     }
 
 
-    private void makeMove(WsMessageContext context, MakeTheMoveCommand command) throws Exception {
+    private void makeMove(WsMessageContext context, MakeTheMoveCommand command)
+            throws Exception {
 
         // skip for now
 
@@ -147,7 +148,8 @@ public class WebsocketHandler {
 
         String username = auth.username();
 
-        boolean isPlayer = username.equals(game.whiteUsername()) || username.equals(game.blackUsername());
+        boolean isPlayer = username.equals(game.whiteUsername()) ||
+                username.equals(game.blackUsername());
         if (!isPlayer) {
             throw new IllegalArgumentException("Observers cannot make moves");
         }
@@ -157,7 +159,8 @@ public class WebsocketHandler {
         ChessGame chessGame = game.game();
         ChessGame.TeamColor whoseTurn = chessGame.getTeamTurn();
 
-        if (chessGame.isGameOver() || chessGame.isInStalemate(whoseTurn) || chessGame.isInCheckmate(whoseTurn)){ //game over checkmate and no moves
+        if (chessGame.isGameOver() || chessGame.isInStalemate(whoseTurn) ||
+                chessGame.isInCheckmate(whoseTurn)){ //game over checkmate and no moves
             throw new IllegalStateException("Sorry, the game is already over.");
         }
 
@@ -228,7 +231,8 @@ public class WebsocketHandler {
     }
 
 // leave they exit. color becomes available. game can contiue, websocket is removed
-    private void leave(WsMessageContext context, UserGameCommand command) throws Exception {
+    private void leave(WsMessageContext context, UserGameCommand command)
+            throws Exception {
         AuthData auth = authDAO.getAuth(command.getAuthToken());
 
         if (auth == null) {
@@ -245,11 +249,13 @@ public class WebsocketHandler {
 
 
         if (username.equals(game.whiteUsername())) {//logged in as white logged out pulls out the user white
-            game = new GameData(game.gameID(), null, game.blackUsername(), game.gameName(), game.game());
+            game = new GameData(game.gameID(), null, game.blackUsername(),
+                    game.gameName(), game.game());
         }
 
         else if (username.equals(game.blackUsername())) { //black leaves null
-            game = new GameData(game.gameID(), game.whiteUsername(), null, game.gameName(), game.game());
+            game = new GameData(game.gameID(), game.whiteUsername(), null,
+                    game.gameName(), game.game());
         }
 
 
@@ -257,7 +263,8 @@ public class WebsocketHandler {
 
 
         connections.removeUsernameVer(username, game.gameID()); //remove before broadcast
-        connections.broadcast(game.gameID(), null, new NotificationMessage(username + " has left the game :("));
+        connections.broadcast(game.gameID(), null,
+                new NotificationMessage(username + " has left the game :("));
     }
 //forfeits and ends the game. player is still connected but you cant make moves
         private void resign(WsMessageContext context, UserGameCommand command) throws Exception {
@@ -282,14 +289,16 @@ public class WebsocketHandler {
 
             ChessGame chessGame = game.game();
             ChessGame.TeamColor whoseTurn = chessGame.getTeamTurn();
-            if (chessGame.isInCheckmate(whoseTurn) || chessGame.isInStalemate(whoseTurn) || chessGame.isGameOver()){
+            if (chessGame.isInCheckmate(whoseTurn) || chessGame.isInStalemate(whoseTurn) ||
+                    chessGame.isGameOver()){
                 throw new IllegalArgumentException("The game is over already.");
             }
 
             chessGame.setGameOver(true);
             gameDAO.updateGame(game);
 
-            connections.broadcast(game.gameID(), null, new NotificationMessage(username + " resigned the game :( (forfeited)"));
+            connections.broadcast(game.gameID(), null,
+                    new NotificationMessage(username + " resigned the game :( (forfeited)"));
 
 
         }
