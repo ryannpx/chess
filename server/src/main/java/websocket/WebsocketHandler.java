@@ -168,7 +168,7 @@ public class WebsocketHandler {
 
         chessGame.makeMove(command.getMove());
         gameDAO.updateGame(game);
-        
+
         //add boradcast connection
         connections.broadcast(
                 game.gameID(),
