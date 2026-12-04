@@ -125,12 +125,8 @@ public class WebsocketHandler {
     private void makeMove(WsMessageContext context, MakeTheMoveCommand command)
             throws Exception {
 
-        // skip for now
-
         AuthData auth = authDAO.getAuth((command.getAuthToken()));
         GameData game = gameDAO.getGame((command.getGameID()));
-
-
         if (auth == null) {
             throw new IllegalArgumentException("Invalid auth token");
 
@@ -144,8 +140,6 @@ public class WebsocketHandler {
             throw new IllegalArgumentException("Invalid move");
 
         }
-
-
         String username = auth.username();
 
         boolean isPlayer = username.equals(game.whiteUsername()) ||
@@ -153,9 +147,6 @@ public class WebsocketHandler {
         if (!isPlayer) {
             throw new IllegalArgumentException("Observers cannot make moves");
         }
-
-
-
         ChessGame chessGame = game.game();
         ChessGame.TeamColor whoseTurn = chessGame.getTeamTurn();
 
@@ -163,8 +154,6 @@ public class WebsocketHandler {
                 chessGame.isInCheckmate(whoseTurn)){ //game over checkmate and no moves
             throw new IllegalStateException("Sorry, the game is already over.");
         }
-
-
         String whoseTurnNow;
 
         if (whoseTurn == ChessGame.TeamColor.WHITE) {
@@ -173,16 +162,13 @@ public class WebsocketHandler {
             whoseTurnNow = game.blackUsername();
         }
 
-
         if (!username.equals(whoseTurnNow)) {
             throw new IllegalArgumentException("You can't move right now, it's not your turn");
         }
 
-
         chessGame.makeMove(command.getMove());
         gameDAO.updateGame(game);
-
-
+        
         //add boradcast connection
         connections.broadcast(
                 game.gameID(),
