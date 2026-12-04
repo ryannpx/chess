@@ -23,7 +23,9 @@ public class Board {
         );
     }
 
-    public static String print(ChessBoard board, ChessGame.TeamColor perspective, ChessPosition selectedPosition, Collection<ChessPosition> legalPositions) {
+    public static String print(ChessBoard board,
+                               ChessGame.TeamColor perspective, ChessPosition selectedPosition,
+                               Collection<ChessPosition> legalPositions) {
         var output = new StringBuilder();
 
 
@@ -42,11 +44,13 @@ public class Board {
 
         output.append(header(colStart, colEnd, colStep));
 
-        for (int row = rowStart; whiteView ? row >= rowEnd : row <= rowEnd; row += rowStep) {
+        for (int row = rowStart; whiteView ? row >= rowEnd :
+                row <= rowEnd; row += rowStep) {
             output.append(" ").append(row).append(" ");
 
 
-            for (int col = colStart; whiteView ? col <= colEnd : col >= colEnd; col += colStep) {
+            for (int col = colStart; whiteView ?
+                    col <= colEnd : col >= colEnd; col += colStep) {
 
                 ChessPosition position =
                         new ChessPosition(row, col);
